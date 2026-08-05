@@ -319,6 +319,16 @@ if ( typeof ProductPage !== 'function' ) {
 					}
 				}
 
+				const _externalVideoEmbed = (img) => {
+					if (img.host === 'youtube') {
+						return `<iframe class="js-youtube" data-video-host="youtube" data-video-id="${img.externalId}" src="https://www.youtube.com/embed/${img.externalId}?enablejsapi=1&playsinline=1&rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%"></iframe>`;
+					}
+					if (img.host === 'vimeo') {
+						return `<iframe class="js-vimeo" data-video-host="vimeo" data-video-id="${img.externalId}" src="https://player.vimeo.com/video/${img.externalId}?api=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%"></iframe>`;
+					}
+					return '';
+				};
+
 				if (_galleryImages.length > 0) {
 
 					if (_usingMetafield) {
@@ -356,6 +366,15 @@ if ( typeof ProductPage !== 'function' ) {
 						if (_galleryGrid) {
 							_galleryGrid.innerHTML = _galleryImages.map((img, i) => {
 								if (img.isVideo) {
+									if (img.isExternal) {
+										return `<div class="product-gallery-item css-slide element--border-radius"
+											data-product-media-type="external_video-${img.host}"
+											data-media-id="${img.id != null ? img.id : 'variant-video-' + i}"
+											data-index="${i}"
+											style="padding-top:100%;background:#000">
+											${_externalVideoEmbed(img)}
+										</div>`;
+									}
 									const _sources = (img.sources || []).map(s =>
 										`<source src="${s.url}" type="${s.type}">`).join('');
 									return `<div class="product-gallery-item css-slide element--border-radius"
@@ -403,6 +422,15 @@ if ( typeof ProductPage !== 'function' ) {
 						if (_galleryGrid) {
 							_galleryGrid.innerHTML = _galleryImages.map((img, i) => {
 								if (img.isVideo) {
+									if (img.isExternal) {
+										return `<div class="product-gallery-item css-slide element--border-radius"
+											data-product-media-type="external_video-${img.host}"
+											data-media-id="${img.id != null ? img.id : 'variant-video-' + i}"
+											data-index="${i}"
+											style="padding-top:100%;background:#000">
+											${_externalVideoEmbed(img)}
+										</div>`;
+									}
 									const _sources = (img.sources || []).map(s =>
 										`<source src="${s.url}" type="${s.type}">`).join('');
 									return `<div class="product-gallery-item css-slide element--border-radius"
@@ -453,7 +481,7 @@ if ( typeof ProductPage !== 'function' ) {
 					const _viewport = this._variantThumbViewport;
 					const _track = _viewport.querySelector('.variant-thumb-carousel__track');
 					_viewport._offset = 0;
-					let _VISIBLE = 4;
+					let _VISIBLE = 5;
 
 					// Populate thumbnail images
 					_track.innerHTML = _galleryImages.map((img, i) => `
@@ -483,11 +511,18 @@ if ( typeof ProductPage !== 'function' ) {
 					// Pause all gallery videos then autoplay the one at idx after slide transition
 					const _syncVideo = (idx) => {
 						_galleryGrid.querySelectorAll('video').forEach(v => { v.pause(); v.currentTime = 0; });
-						if (_galleryImages[idx] && _galleryImages[idx].isVideo) {
+						this._pauseAllMedia();
+						const _img = _galleryImages[idx];
+						if (_img && _img.isVideo) {
 							setTimeout(() => {
 								const _slide = _galleryGrid.querySelectorAll('.product-gallery-item')[idx];
-								const _vid = _slide && _slide.querySelector('video');
-								if (_vid) _vid.play().catch(() => {});
+								if (!_slide) return;
+								if (_img.isExternal) {
+									this._playMedia(_slide);
+								} else {
+									const _vid = _slide.querySelector('video');
+									if (_vid) _vid.play().catch(() => {});
+								}
 							}, 350);
 						}
 					};
@@ -549,15 +584,16 @@ if ( typeof ProductPage !== 'function' ) {
 							_navContC.style.gap = '0.5rem';
 
 							const _refresh = () => {
+								const _MAX_VISIBLE = 5;
 								const _th = _track.querySelector('.thumbnail');
 								const _tw = _th ? (_th.offsetWidth + 8) : 88;
 								const _containerW = _navContC.offsetWidth;
-								// Arrows appear only when there are more than 6 thumbnails
-								const _overflow = _galleryImages.length > 6;
+								// Arrows appear only when there are more than 5 thumbnails
+								const _overflow = _galleryImages.length > _MAX_VISIBLE;
 								if (_overflow) {
-									// Compute how many thumbnails fit with arrows present
+									// Compute how many thumbnails fit with arrows present, capped at 5
 									const _arrowW = (_prevC?.offsetWidth || 36) + 8;
-									_VISIBLE = Math.max(1, Math.floor((_containerW - 2 * _arrowW) / _tw));
+									_VISIBLE = Math.min(_MAX_VISIBLE, Math.max(1, Math.floor((_containerW - 2 * _arrowW) / _tw)));
 									// Use exact pixel width so no empty gap appears after last thumbnail
 									const _exactW = _VISIBLE * _tw - 8;
 									_viewport.style.flex = `0 0 ${_exactW}px`;

@@ -351,6 +351,23 @@
         "seo_h_tag": "h2"
       }
     },
+    "most_purchased_bento": {
+      "type": "most-purchased",
+      "blocks": {
+        "title-1": { "type": "title", "settings": {} },
+        "price-1": { "type": "price", "settings": {} },
+        "quick_buy-1": { "type": "quick_buy", "settings": {} }
+      },
+      "block_order": ["title-1", "price-1", "quick_buy-1"],
+      "name": "Most Purchased",
+      "settings": {
+        "heading": "Most Purchased",
+        "subheading": "Our customers' favourites",
+        "section_heading_layout": "section-heading--left",
+        "collection": "most-selling-products",
+        "seo_h_tag": "h2"
+      }
+    },
     "featured-collection": {
       "type": "featured-collection",
       "blocks": {
@@ -1336,6 +1353,7 @@
     "16541619272fee0e4e",
     "collection_list_CanAiK",
     "promotion_cards_NXnGUM",
+    "most_purchased_bento",
     "featured-collection",
     "rich_text_pkWeUJ",
     "rich_text_zLUGEn",

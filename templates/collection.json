@@ -37,6 +37,23 @@
         "remove_margin": false
       }
     },
+    "collection_best_sellers": {
+      "type": "collection-best-sellers",
+      "blocks": {
+        "title-1": { "type": "title", "settings": {} },
+        "price-1": { "type": "price", "settings": {} },
+        "quick_buy-1": { "type": "quick_buy", "settings": {} }
+      },
+      "block_order": ["title-1", "price-1", "quick_buy-1"],
+      "settings": {
+        "heading": "Best Sellers",
+        "subheading": "Our customers' favourites in this collection",
+        "section_heading_layout": "section-heading--left",
+        "promo_heading": "Top Picks",
+        "promo_note": "Loved by our customers",
+        "seo_h_tag": "h2"
+      }
+    },
     "product-grid": {
       "type": "main-collection-product-grid",
       "blocks": {
@@ -179,6 +196,7 @@
     "banner",
     "177762172684ecd43a",
     "product-grid",
+     "collection_best_sellers",
     "5855068c-420c-4d1e-ae86-887f7e412fc7",
     "78f321d0-79f9-4cb1-a6c8-201ea468b348"
   ]

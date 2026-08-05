@@ -1,0 +1,390 @@
+/* Most Purchased — bento grid layout.
+   3 columns: featured product spans the left 2 columns (top row), the promo
+   banner fills the 3rd column (spanning down to match the featured row +
+   the small-tile row beneath it), and the smaller tiles auto-fill the
+   remaining 2x1 cells below the featured product, 2 per row. */
+
+/* Heading and card buttons use the same brand purple as the Hot Deals
+   section (product titles are matched further down). */
+.most-purchased-section .section-heading__title {
+  color: #350078;
+}
+
+.most-purchased-section .section-heading__subheading {
+  color: #1d1d1d;
+}
+
+.most-purchased-bento .button--outline {
+  color: #350078 !important;
+  border-color: #350078 !important;
+}
+
+.most-purchased-bento .button--solid {
+  background-color: #350078 !important;
+  border-color: #350078 !important;
+  color: #ffffff !important;
+}
+
+.no-touchevents .most-purchased-bento .button--outline:hover {
+  background-color: #350078 !important;
+  border-color: #350078 !important;
+  color: #ffffff !important;
+}
+
+.no-touchevents .most-purchased-bento .button--solid:hover {
+  background-color: #350078 !important;
+  border-color: #350078 !important;
+  color: #ffffff !important;
+}
+
+.most-purchased-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(200px, 1fr);
+  grid-auto-rows: minmax(220px, auto);
+  gap: var(--grid-gap, 20px);
+}
+
+.most-purchased-bento .product-item {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--color-background-cards, #fff);
+  /* Contains any absolutely/fixed-positioned widget an app (e.g. subscription
+     selectors) injects into the add-to-cart form, so it can't escape the tile
+     and overlap neighbouring cards. */
+  contain: layout paint;
+  border-radius: var(--border-radius-cards);
+  border: solid var(--border-width-cards) var(--color-borders-cards);
+}
+
+/* These tiles are too small for a full purchase-options / subscription
+   selector — keep the card to image, title, price and a single Buy Now
+   button. Anything else an app injects into the add-to-cart form is hidden;
+   the form still submits as a plain one-time purchase. */
+.most-purchased-bento .quick-add-to-cart-button form > *:not(input):not(button):not(product-quantity):not(.product-price) {
+  display: none !important;
+}
+
+.most-purchased-bento .quick-add-to-cart-button > *:not(form) {
+  display: none !important;
+}
+
+.most-purchased-bento .product-item__quick-buy > *:not(quick-add-to-cart):not(quick-view-product) {
+  display: none !important;
+}
+
+.no-touchevents .most-purchased-bento .product-item:hover .lazy-image.lazy-image--background img {
+  transform: scale(1.05);
+}
+
+/* Featured tile — spans the left 2 columns of row 1. */
+.most-purchased-bento .product-item:first-child {
+  grid-column: 1 / 3;
+  grid-row: 1 / 2;
+}
+
+/* Image sits on the left, sized as a fraction of the card's width instead of
+   the full-width block used by a vertical card. */
+.most-purchased-bento .card__image.product-item__image {
+  position: relative;
+  flex: 0 0 40%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  padding-top: 0 !important;
+  background: var(--color-background-cards, #fff);
+}
+
+.most-purchased-bento .product-item:first-child .card__image.product-item__image {
+  flex: 0 0 48%;
+}
+
+/* Show the whole product photo instead of cropping it to fill the tile */
+.most-purchased-bento .lazy-image.lazy-image--background img {
+  object-fit: contain;
+  padding: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.most-purchased-bento .product-item:first-child .lazy-image.lazy-image--background img {
+  padding: 1rem;
+}
+
+.most-purchased-bento .product-item__image--no-text {
+  border-radius: 0;
+}
+
+/* Text panel sits to the right of the image and is vertically centered —
+   overrides the shared card CSS that stacks image-on-top/text-below and
+   flex-grows the title to push the button to a fixed baseline. */
+.most-purchased-bento .product-item > .product-item__text:first-of-type,
+.most-purchased-bento .product-item__text {
+  position: static;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  flex: 1 1 0% !important;
+  min-width: 0;
+  padding: 0.875rem 1rem;
+  background: var(--color-background-cards, #fff);
+  color: var(--color-text-cards, #1d1d1d);
+  text-align: left;
+}
+
+.most-purchased-bento .product-item:first-child .product-item__text {
+  padding: 1.5rem 1.75rem;
+}
+
+/* Pin the text panel's own children (title, price, buy button) to their
+   natural size so they stay compact and centered as a group instead of any
+   one of them stretching to fill the available height. */
+.most-purchased-bento .product-item__text > * {
+  display: flex !important;
+  flex: 0 0 auto !important;
+}
+
+.most-purchased-bento .product-item__title {
+  flex-grow: 0 !important;
+  text-decoration: none;
+  display: block;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.most-purchased-bento .product-item__text a,
+.most-purchased-bento .product-item__title span {
+  color: #350078;
+}
+
+.most-purchased-bento .text-animation--underline {
+  background-image: linear-gradient(to right, #350078, #350078);
+}
+
+.most-purchased-bento .product-item__title .remove-line-height-space--small {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.most-purchased-bento .product-item__price {
+  color: var(--color-text-cards, #1d1d1d);
+  opacity: 0.7;
+}
+
+/* Buy now button — always visible, uses the theme's own button style and
+   size (same as Recently Viewed / featured-collection), no custom sizing. */
+.most-purchased-bento .product-item__quick-buy {
+  margin-top: 0;
+}
+
+.most-purchased-bento .product-item__badges {
+  z-index: 3;
+}
+
+/* Promo banner — fills the 3rd column, spanning the featured row + the
+   small-tile row beneath it. Decorative circles are purely visual. */
+.most-purchased-bento .most-purchased-promo {
+  grid-column: 3 / 4;
+  grid-row: 1 / 3;
+  position: relative;
+  display: flex !important;
+  align-items: center !important;
+  overflow: hidden;
+  border-radius: var(--border-radius-cards);
+  background: linear-gradient(135deg, var(--promo-color-start, #1a6d78), var(--promo-color-end, #08343b));
+  color: var(--promo-text-color, #ffffff);
+  cursor: default;
+  padding: 1.75rem 2rem;
+}
+
+.most-purchased-bento .most-purchased-promo__circle {
+  position: absolute;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.most-purchased-bento .most-purchased-promo__circle--1 {
+  width: 140px;
+  height: 140px;
+  top: -50px;
+  left: -40px;
+}
+
+.most-purchased-bento .most-purchased-promo__circle--2 {
+  width: 90px;
+  height: 90px;
+  bottom: -30px;
+  right: 15%;
+}
+
+.most-purchased-bento .most-purchased-promo__content {
+  position: relative;
+  z-index: 1;
+  max-width: 320px;
+}
+
+.most-purchased-bento .most-purchased-promo__heading {
+  margin: 0 0 0.5rem;
+  color: var(--promo-text-color, #ffffff);
+}
+
+.most-purchased-bento .most-purchased-promo__text {
+  opacity: 0.85;
+  color: var(--promo-text-color, #ffffff);
+}
+
+.most-purchased-bento .most-purchased-promo__text p {
+  margin: 0 0 0.5rem;
+}
+
+.most-purchased-bento .most-purchased-promo__text p:last-child {
+  margin-bottom: 0;
+}
+
+/* Higher specificity than the generic .button--solid rule above (which this
+   button also carries as a class) so it gets the exact same outline-at-rest,
+   solid-purple-on-hover treatment as the card buttons instead of being
+   permanently solid. */
+.most-purchased-bento .button--solid.most-purchased-promo__button {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #350078 !important;
+  transition: all 100ms linear;
+}
+
+.no-touchevents .most-purchased-bento .button--solid.most-purchased-promo__button:hover {
+  background-color: #350078 !important;
+  border-color: #350078 !important;
+  color: #ffffff !important;
+}
+
+/* Tablet: 2 columns. Featured product spans the full width on row 1
+   (still the horizontal image-left/text-right card, same as desktop), the
+   2 small tiles sit side by side on row 2 (also horizontal), and the promo
+   banner becomes a full-width bar underneath on row 3 — grid-row is left
+   auto so it naturally lands after everything else regardless of count. */
+@media screen and (max-width: 1023px) {
+  .most-purchased-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(200px, auto);
+  }
+
+  .most-purchased-bento .product-item:first-child {
+    grid-column: 1 / 3;
+    grid-row: 1 / 2;
+  }
+
+  .most-purchased-bento .most-purchased-promo {
+    grid-column: 1 / 3;
+    grid-row: auto;
+     text-align: center;
+    justify-content: center;
+    min-height: 220px;
+  }
+}
+
+/* Below phone width, keep the same 2-column grid as tablet (featured
+   product still spans both columns as a horizontal card), but the 2 small
+   tiles in the second row switch to a vertical (image-on-top) card since
+   they're too narrow at this width for a horizontal split. */
+@media screen and (max-width: 639px) {
+  .most-purchased-bento .product-item:not(:first-child) {
+    flex-direction: column;
+  }
+
+  /* The image is rendered as an absolutely-positioned "background" figure
+     that fills its wrapper (see .lazy-image--background in theme.css), so
+     the wrapper needs a real height of its own — the desktop rule zeroes
+     its padding-top (aspect-ratio box) because the horizontal layout sizes
+     it via flex-basis instead. Restore a square aspect-ratio box here,
+     exactly like a normal (non-bento) vertical product card, otherwise the
+     wrapper collapses to ~0 height and the image renders tiny. */
+  .most-purchased-bento .product-item:not(:first-child) .card__image.product-item__image {
+    flex: 0 0 auto;
+    height: 0;
+    padding-top: 100% !important;
+  }
+
+  .most-purchased-bento .product-item:not(:first-child) .product-item__text {
+    display: block !important;
+    flex: 0 0 auto !important;
+    padding: 0.875rem 1rem;
+    text-align: left;
+  }
+
+  /* Reserve space for 2 title lines regardless of how long the actual title
+     is, so the price/button rows land at the same height across both
+     second-row cards instead of shifting up when a title is short. */
+  .most-purchased-bento .product-item:not(:first-child) .product-item__title .remove-line-height-space--small {
+    min-height: 2.75rem;
+  }
+
+  /* Undo the desktop centering trick — at this width the text panel is back
+     to normal block flow, so each child (title, price, buy button) should
+     just stack full-width like every other card on the site. */
+  .most-purchased-bento .product-item:not(:first-child) .product-item__text > * {
+    display: block !important;
+  }
+
+  .most-purchased-bento .product-item:not(:first-child) .lazy-image.lazy-image--background img {
+    padding: 0.5rem;
+  }
+
+  .most-purchased-bento .most-purchased-promo {
+    min-height: 260px;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .most-purchased-bento .most-purchased-promo__content {
+    max-width: none;
+  }
+}
+
+/* Collection Best Sellers — same bento layout as Most Purchased, but colors
+   match the standard product grid card defaults instead of the homepage
+   brand purple (--color-text-cards / --color-foreground-cards / etc., the
+   same variables .card and its buttons use with no overrides). */
+.collection-best-sellers-section .section-heading__title,
+.collection-best-sellers-section .section-heading__subheading {
+  color: var(--color-text-main);
+}
+
+.collection-best-sellers-section .most-purchased-bento .button--outline {
+  color: var(--color-text-cards) !important;
+  border-color: var(--color-text-cards) !important;
+}
+
+.collection-best-sellers-section .most-purchased-bento .button--solid {
+  background-color: var(--color-text-cards) !important;
+  border-color: var(--color-text-cards) !important;
+  color: var(--color-foreground-cards) !important;
+}
+
+.no-touchevents .collection-best-sellers-section .most-purchased-bento .button--outline:hover {
+  background-color: var(--color-accent-cards) !important;
+  border-color: var(--color-accent-cards) !important;
+  color: var(--color-foreground-accent-cards) !important;
+}
+
+.no-touchevents .collection-best-sellers-section .most-purchased-bento .button--solid:hover {
+  background-color: var(--color-accent-cards) !important;
+  border-color: var(--color-accent-cards) !important;
+  color: var(--color-foreground-accent-cards) !important;
+}
+
+.collection-best-sellers-section .most-purchased-bento .product-item__text a,
+.collection-best-sellers-section .most-purchased-bento .product-item__title span {
+  color: var(--color-text-cards);
+}
+
+.collection-best-sellers-section .most-purchased-bento .text-animation--underline {
+  background-image: linear-gradient(to right, var(--color-text-cards), var(--color-text-cards));
+}

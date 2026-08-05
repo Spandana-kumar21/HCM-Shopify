@@ -1,0 +1,35 @@
+recently-viewed-products {
+  display: block;
+}
+
+/* .css-slider-holder clips vertically (overflow-y: hidden, only needed to
+   hide the horizontal scrollbar) which was cutting off the top edge of each
+   card's border. Only the X axis needs to stay clipped for the scroller. */
+.recently-viewed-products .css-slider-holder {
+  overflow-y: visible;
+}
+
+.recently-viewed-products .css-slider .grid--slider .product-item {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Force the exact same card look as every other product grid on the site
+   (e.g. "You may also like") — border, rounded corners, background — in
+   case anything about the slider context was preventing .card's own rule
+   from rendering the same way here. */
+.recently-viewed-products .product-item {
+  border: solid var(--border-width-cards) var(--color-borders-cards);
+  border-radius: var(--border-radius-cards);
+  overflow: hidden;
+  background-color: var(--color-background-cards);
+  box-shadow: var(--shadow-x-cards) var(--shadow-y-cards) var(--shadow-blur-cards) var(--color-shadow-cards);
+}
+
+.recently-viewed-products .product-item .lazy-image.lazy-image--background img {
+  transition: transform 0.3s ease;
+}
+
+.no-touchevents .recently-viewed-products .product-item:hover .lazy-image.lazy-image--background img {
+  transform: scale(1.05);
+}

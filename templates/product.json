@@ -323,6 +323,12 @@
         "enable_video_looping": false
       }
     },
+    "product-tabs": {
+  "type": "product-tabs",
+  "blocks": {},
+  "block_order": [],
+  "settings": {}
+},
     "product-recommendations": {
       "type": "product-recommendations",
       "blocks": {
@@ -383,11 +389,23 @@
         "full_width": false,
         "remove_margin": false
       }
+    },
+    "recently-viewed": {
+      "type": "product-recently-viewed",
+      "settings": {
+        "heading": "Recently Viewed",
+        "section_heading_layout": "section-heading--left",
+        "layout": "grid-4 grid-portable-3 grid-lap-2 grid-tiny-1",
+        "products_number": 14
+      }
+    
     }
   },
   "order": [
     "main",
+    "product-tabs",
     "product-recommendations",
+    "recently-viewed",
     "1703067595fee9e026",
     "custom_liquid_WbLTPK"
   ]

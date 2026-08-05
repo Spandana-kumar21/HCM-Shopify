@@ -1,0 +1,110 @@
+{{ 'component-product-item.css' | asset_url | stylesheet_tag }}
+{{ 'component-recently-viewed.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign rv_poa = false
+  if current_variant.metafields.custom.stocking_status == 'POA'
+    assign rv_poa = true
+  endif
+-%}
+{%- capture rv_price_html -%}
+  {%- if rv_poa -%}
+    <span>{{ 'products.b2b.poa' | t }}</span>
+  {%- else -%}
+    {%- render 'product-price', target: current_variant, variant: current_variant, product_price_varies: product.price_varies, metafields: current_variant.metafields, show_saving: true, is_plp: true -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+<recently-viewed-products
+  class="recently-viewed-products"
+  data-max-items="{{ section.settings.products_number }}"
+  data-layout-class="{{ section.settings.layout }}"
+  data-slider-id="css-slider-{{ section.id }}"
+  data-button-style="{{ settings.product_card_button_style }}"
+  data-align-buy="{{ settings.product_card_align_buy }}"
+  data-text-alignment="{{ settings.product_card_text_alignment }}"
+  data-text-size="{{ settings.product_card_text_size }}"
+  data-fit="{{ settings.product_card_aspect_ratio_fit }}"
+  data-buy-label="{{ 'products.grid.quick_buy' | t | escape }}"
+  data-sold-out-label="{{ 'products.grid.sold_out_product' | t | escape }}"
+  data-sold-out-bg="{{ settings.product_card_badge_sold_out_color }}"
+  data-sold-out-color="{{ settings.product_card_badge_sold_out_text_color }}"
+  style="display:none"
+>
+
+  <script type="application/json" data-rv-snapshot>
+    {
+      "handle": {{ product.handle | json }},
+      "url": {{ product.url | json }},
+      "title": {{ product.title | json }},
+      "image": {{ product.featured_media | image_url: width: 600 | json }},
+      "aspectRatio": {{ product.featured_media.aspect_ratio | default: 1 | json }},
+      "available": {{ current_variant.available | json }},
+      "poa": {{ rv_poa | json }},
+      "variantId": {{ current_variant.id | json }},
+      "priceHtml": {{ rv_price_html | strip | json }}
+    }
+  </script>
+
+  <div class="container container--large container--vertical-space-small remove-empty-space" data-rv-wrapper style="display:none">
+
+    {%- render 'section-heading', heading: section.settings.heading, heading_tag: 'span', layout: section.settings.section_heading_layout -%}
+
+    {%- render 'custom-shadow', section_id: section.id -%}
+
+    <div data-rv-slider-mount></div>
+
+  </div>
+
+</recently-viewed-products>
+
+<script src="{{ 'component-recently-viewed.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Recently Viewed Products",
+  "class": "mount-css-slider",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Recently Viewed"
+    },
+    {
+      "type": "select",
+      "id": "section_heading_layout",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "section-heading--left", "label": "Left" },
+        { "value": "section-heading--center", "label": "Center" }
+      ],
+      "default": "section-heading--left"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Columns",
+      "options": [
+        { "value": "grid-3 grid-lap-2 grid-tiny-1", "label": "3 columns" },
+        { "value": "grid-4 grid-portable-3 grid-lap-2 grid-tiny-1", "label": "4 columns" }
+      ],
+      "default": "grid-4 grid-portable-3 grid-lap-2 grid-tiny-1"
+    },
+    {
+      "type": "range",
+      "id": "products_number",
+      "label": "Products to show",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "default": 8
+    }
+  ]
+}
+{% endschema %}

@@ -249,9 +249,9 @@ html[dir=ltr] .product-item__badges {
   }
 
   /* Shorter product card image */
-  .collection-products-panel .product-item__image {
+  /* .collection-products-panel .product-item__image {
     padding-top: 70% !important;
-  }
+  } */
 
   /* Mobile trigger button is hidden on desktop */
   .collection-mobile-filter-trigger {

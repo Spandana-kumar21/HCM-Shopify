@@ -1,0 +1,35 @@
+.product-faq {
+  display: block;
+  max-width: 800px;
+  margin-inline: auto;
+}
+
+.product-faq toggle-tab .toggle__title {
+  color: #111827;
+}
+
+.product-faq toggle-tab .toggle__content {
+  color: #4B5563;
+}
+
+.product-faq toggle-tab .toggle__icon-alternate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-faq toggle-tab .toggle__icon-alternate path {
+  fill: #111827;
+}
+
+.product-faq toggle-tab .toggle__icon--minus {
+  display: none;
+}
+
+.product-faq toggle-tab.opened .toggle__icon--plus {
+  display: none;
+}
+
+.product-faq toggle-tab.opened .toggle__icon--minus {
+  display: block;
+}

@@ -2473,6 +2473,14 @@ padding: 15px 0;
   }
 }
 
+/* ── PDP main gallery: the root slider's own overflow:hidden (from
+   element--border-radius) was clipping the bottom nav-arrow row's circular
+   buttons at the rounded corners. The slide images stay clipped/rounded via
+   .css-slider-viewport.auto-height, so the outer element doesn't need to. ── */
+.main-product css-slider.element--border-radius {
+  overflow: visible;
+}
+
 /* ── PDP thumbnail carousel: bigger, visible navigation arrows ── */
 .main-product .css-slider-navigation-container .css-slider-button {
   width: 40px !important;

@@ -1,0 +1,188 @@
+{{ 'component-product-item.css' | asset_url | stylesheet_tag }}
+{{ 'component-most-purchased.css' | asset_url | stylesheet_tag }}
+
+<div class="container--large container--vertical-space remove-empty-space">
+
+  {%- render 'section-heading', heading: section.settings.heading, subheading: section.settings.subheading, heading_tag: section.settings.seo_h_tag, layout: section.settings.section_heading_layout -%}
+
+  <div class="most-purchased-bento">
+    {%- liquid
+      assign products_number = 3
+      if section.settings.collection != blank
+        for product in collections[section.settings.collection].products limit: products_number
+          render 'product-item', product: product, product_collection: collections[section.settings.collection], section_blocks: section.blocks, index: forloop.index, layout: 'bento'
+        endfor
+      else
+        for i in (1..products_number)
+          render 'product-item', blank_product: true, section_blocks: section.blocks, index: forloop.index
+        endfor
+      endif
+    -%}
+
+    {%- liquid
+      assign promo_href = section.settings.promo_link
+      if promo_href == blank and section.settings.collection != blank
+        assign promo_href = collections[section.settings.collection].url
+      endif
+      assign promo_href = promo_href | default: '/collections/all'
+    -%}
+    <div
+      class="most-purchased-promo"
+      style="--promo-color-start: {{ section.settings.promo_color_start }}; --promo-color-end: {{ section.settings.promo_color_end }}; --promo-text-color: {{ section.settings.promo_text_color }};"
+    >
+      <span class="most-purchased-promo__circle most-purchased-promo__circle--1" aria-hidden="true"></span>
+      <span class="most-purchased-promo__circle most-purchased-promo__circle--2" aria-hidden="true"></span>
+      <div class="most-purchased-promo__content">
+        {%- if section.settings.promo_heading != blank -%}
+          <p class="most-purchased-promo__heading text-size--xlarge text-weight--bold">{{ section.settings.promo_heading }}</p>
+        {%- endif -%}
+        {%- if section.settings.promo_subheading != blank -%}
+          <p class="most-purchased-promo__subheading text-size--regular">{{ section.settings.promo_subheading }}</p>
+        {%- endif -%}
+        {%- if section.settings.promo_button_label != blank -%}
+          <a href="{{ promo_href }}" class="button button--solid button--regular button--fullwidth most-purchased-promo__button">{{ section.settings.promo_button_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% schema %}
+  {
+    "name": "Most Purchased",
+    "class": "most-purchased-section",
+    "blocks": [
+      {
+        "type": "price",
+        "name": "Price",
+        "limit": 1
+      },
+      {
+        "type": "title",
+        "name": "Title",
+        "limit": 1
+      },
+      {
+        "type": "quick_buy",
+        "name": "Buy button",
+        "limit": 1
+      }
+    ],
+    "settings": [
+      {
+        "type": "header",
+        "content": "Heading"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Most Purchased"
+      },
+      {
+        "type": "text",
+        "id": "subheading",
+        "label": "Subheading",
+        "default": "Our customers' favourites"
+      },
+      {
+        "type": "select",
+        "id": "section_heading_layout",
+        "label": "Text alignment",
+        "options": [
+          { "value": "section-heading--left", "label": "Left" },
+          { "value": "section-heading--center", "label": "Center" }
+        ],
+        "default": "section-heading--left"
+      },
+      {
+        "type": "header",
+        "content": "Content"
+      },
+      {
+        "type": "collection",
+        "id": "collection",
+        "label": "Collection",
+        "info": "Sort this collection by \"Best selling\".That order decides which products show here."
+      },
+      {
+        "type": "header",
+        "content": "Promo banner"
+      },
+      {
+        "type": "text",
+        "id": "promo_heading",
+        "label": "Heading",
+        "default": "Best Sellers"
+      },
+      {
+        "type": "text",
+        "id": "promo_subheading",
+        "label": "Subheading",
+        "default": "Explore our full range of healthcare essentials"
+      },
+      {
+        "type": "text",
+        "id": "promo_button_label",
+        "label": "Button label",
+        "default": "Shop now"
+      },
+      {
+        "type": "url",
+        "id": "promo_link",
+        "label": "Button link",
+        "info": "Leave blank to link to the collection selected above, or set a custom link (e.g. all products)."
+      },
+      {
+        "type": "color",
+        "id": "promo_color_start",
+        "label": "Background gradient — start",
+        "default": "#6dd0bd"
+      },
+      {
+        "type": "color",
+        "id": "promo_color_end",
+        "label": "Background gradient — end",
+        "default": "#279aad"
+      },
+      {
+        "type": "color",
+        "id": "promo_text_color",
+        "label": "Text color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "header",
+        "content": "SEO"
+      },
+      {
+        "type": "select",
+        "id": "seo_h_tag",
+        "label": "Heading tag",
+        "info": "Select the appropriate heading tag for SEO purposes",
+        "options": [
+          { "value": "h1", "label": "H1" },
+          { "value": "h2", "label": "H2" },
+          { "value": "h3", "label": "H3" },
+          { "value": "h4", "label": "H4" },
+          { "value": "span", "label": "span" }
+        ],
+        "default": "h2"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Most Purchased",
+        "blocks": [
+          { "type": "title" },
+          { "type": "price" },
+          { "type": "quick_buy" }
+        ]
+      }
+    ],
+    "disabled_on": {
+      "groups": ["header"]
+    }
+  }
+{% endschema %}

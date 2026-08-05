@@ -1,0 +1,103 @@
+product-tabs-widget {
+  display: block;
+}
+
+@media screen and (max-width: 767px) {
+  .product-tabs-section .container--vertical-space-small {
+    margin-top: 1.25rem;
+  }
+}
+
+.product-tabs-section .container--vertical-space-small {
+  border-bottom: 1px solid #EBEBEB;
+  padding-bottom: 1rem;
+}
+
+.product-tabs__nav {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0 2.5rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+@media (min-width: 700px) {
+  .product-tabs__nav {
+    justify-content: center;
+    /* "safe" keeps items start-aligned instead of clipped when the row still
+       overflows at this width — plain "center" crops the first tab's start. */
+    justify-content: safe center;
+  }
+}
+
+.product-tabs__nav-item {
+  appearance: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 12px 8px;
+  font-family: inherit;
+  font-size: inherit;
+  color: #111827;
+  border-bottom: 2px solid #EBEBEB;
+  transition: all 100ms linear;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.no-touchevents .product-tabs__nav-item:hover {
+  color: #111827;
+}
+
+.product-tabs__nav-item.is-active {
+  color: #111827;
+  font-weight: 600;
+  border-bottom-color:#33B692;
+}
+
+.product-tabs__panels {
+  padding: 16px 8px;
+  color: #4B5563;
+
+}
+
+.product-tabs__panel[hidden] {
+  display: none;
+}
+
+.product-tabs-accordion toggle-tab .toggle__title {
+  font-weight: 600;
+}
+
+.product-tabs-accordion toggle-tab .toggle__content {
+  color: #4B5563;
+}
+
+/* Desktop FAQ tab panel reuses the Product FAQ accordion design, but spans the
+   full panel width instead of the centered 800px column used by the old
+   standalone FAQ section. */
+.product-tabs__panel .product-faq {
+  max-width: 800px;
+    margin-inline: auto;
+}
+
+/* Mobile / tablet: separates the accordion tabs from the FAQ block below. */
+@media screen and (max-width: 1023px) {
+  .product-tabs-accordion {
+    border-bottom: 1px solid #EBEBEB;
+    padding-bottom: 1rem;
+  }
+}
+
+/* Mobile / tablet: FAQ rendered as its own block below the tabs accordion,
+   matching the original standalone Product FAQ section's spacing. */
+.product-faq-mobile {
+  margin-top: 2rem;
+}
+
+.product-faq-mobile .section-heading__title {
+  color: #111827;
+}

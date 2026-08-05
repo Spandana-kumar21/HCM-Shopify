@@ -1,0 +1,194 @@
+{{ 'component-product-item.css' | asset_url | stylesheet_tag }}
+{{ 'component-most-purchased.css' | asset_url | stylesheet_tag }}
+
+<div class="container--large container--vertical-space remove-empty-space">
+
+  {%- render 'section-heading', heading: section.settings.heading, subheading: section.settings.subheading, heading_tag: section.settings.seo_h_tag, layout: section.settings.section_heading_layout -%}
+
+  {%- liquid
+    assign target_collection = blank
+    if collection != blank
+      assign target_collection = collection
+    endif
+  -%}
+
+  <div class="most-purchased-bento" id="CollectionBestSellers-{{ section.id }}">
+    {%- liquid
+      assign products_number = 3
+      if target_collection != blank
+        for product in target_collection.products limit: products_number
+          render 'product-item', product: product, product_collection: target_collection, section_blocks: section.blocks, index: forloop.index, layout: 'bento'
+        endfor
+      else
+        for i in (1..products_number)
+          render 'product-item', blank_product: true, section_blocks: section.blocks, index: forloop.index
+        endfor
+      endif
+    -%}
+
+    <div
+      class="most-purchased-promo"
+      style="--promo-color-start: {{ section.settings.promo_color_start }}; --promo-color-end: {{ section.settings.promo_color_end }}; --promo-text-color: {{ section.settings.promo_text_color }};"
+    >
+      <span class="most-purchased-promo__circle most-purchased-promo__circle--1" aria-hidden="true"></span>
+      <span class="most-purchased-promo__circle most-purchased-promo__circle--2" aria-hidden="true"></span>
+      <div class="most-purchased-promo__content">
+        {%- if section.settings.promo_heading != blank -%}
+          <p class="most-purchased-promo__heading text-size--xlarge text-weight--bold">{{ section.settings.promo_heading }}</p>
+        {%- endif -%}
+        {%- if section.settings.promo_text != blank -%}
+          <div class="most-purchased-promo__text rte text-size--regular">{{ section.settings.promo_text }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{%- if collection != blank -%}
+  <script>
+    (function () {
+      // Whatever sort order this collection's admin "Sort" setting is on
+      // (Featured, manual, alphabetical, etc.), this block should always
+      // show real best sellers. Liquid can't rank by actual sales data on
+      // its own, so we re-request this same collection page with
+      // sort_by=best-selling forced via the URL, ask Shopify to render just
+      // this section (section_id), and swap in that result.
+      var sectionId = {{ section.id | json }};
+      var container = document.getElementById('CollectionBestSellers-' + sectionId);
+      if (!container) return;
+
+      var collectionUrl = {{ collection.url | json }};
+      var separator = collectionUrl.indexOf('?') > -1 ? '&' : '?';
+      var url = collectionUrl + separator + 'sort_by=best-selling&section_id=' + sectionId;
+
+      fetch(url)
+        .then(function (response) { return response.text(); })
+        .then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var fresh = doc.getElementById('CollectionBestSellers-' + sectionId);
+          if (fresh) {
+            container.innerHTML = fresh.innerHTML;
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Collection Best Sellers",
+    "class": "collection-best-sellers-section",
+    "blocks": [
+      {
+        "type": "price",
+        "name": "Price",
+        "limit": 1
+      },
+      {
+        "type": "title",
+        "name": "Title",
+        "limit": 1
+      },
+      {
+        "type": "quick_buy",
+        "name": "Buy button",
+        "limit": 1
+      }
+    ],
+    "settings": [
+      {
+        "type": "header",
+        "content": "Heading"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Most Purchased"
+      },
+      {
+        "type": "text",
+        "id": "subheading",
+        "label": "Subheading",
+        "default": "Our customers' favourites in this collection"
+      },
+      {
+        "type": "select",
+        "id": "section_heading_layout",
+        "label": "Text alignment",
+        "options": [
+          { "value": "section-heading--left", "label": "Left" },
+          { "value": "section-heading--center", "label": "Center" }
+        ],
+        "default": "section-heading--left"
+      },
+      {
+        "type": "header",
+        "content": "Promo banner"
+      },
+      {
+        "type": "text",
+        "id": "promo_heading",
+        "label": "Heading",
+        "default": "Top Picks"
+      },
+      {
+        "type": "richtext",
+        "id": "promo_text",
+        "label": "Text",
+        "default": "<p>Explore our full range of healthcare essentials</p><p>Loved by our customers</p>"
+      },
+      {
+        "type": "color",
+        "id": "promo_color_start",
+        "label": "Background gradient — start",
+        "default": "#6dd0bd"
+      },
+      {
+        "type": "color",
+        "id": "promo_color_end",
+        "label": "Background gradient — end",
+        "default": "#279aad"
+      },
+      {
+        "type": "color",
+        "id": "promo_text_color",
+        "label": "Text color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "header",
+        "content": "SEO"
+      },
+      {
+        "type": "select",
+        "id": "seo_h_tag",
+        "label": "Heading tag",
+        "info": "Select the appropriate heading tag for SEO purposes",
+        "options": [
+          { "value": "h1", "label": "H1" },
+          { "value": "h2", "label": "H2" },
+          { "value": "h3", "label": "H3" },
+          { "value": "h4", "label": "H4" },
+          { "value": "span", "label": "span" }
+        ],
+        "default": "h2"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Collection Best Sellers",
+        "blocks": [
+          { "type": "title" },
+          { "type": "price" },
+          { "type": "quick_buy" }
+        ]
+      }
+    ],
+    "enabled_on": {
+      "templates": ["collection"]
+    }
+  }
+{% endschema %}
